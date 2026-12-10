@@ -1,0 +1,398 @@
+{
+  "id": "language-support.cpp",
+  "name": "%ext.name%",
+  "publisher": "Mono Studio",
+  "description": "%ext.description%",
+  "version": "2.0.0",
+  "category": "Language Support",
+  "tags": ["c", "cpp", "c++", "clangd", "cmake", "make", "vcpkg", "conan"],
+  "activates": [
+    "c",
+    "cpp",
+    "onLanguage:c",
+    "onLanguage:cpp",
+    "onCommand:cpp.*",
+    "onView:cpp-panel"
+  ],
+  "icon": "image/icon.png",
+  "iconColor": "#00599C22",
+  "source": "src/entry.ts",
+  "main": "dist/main.js",
+  "l10n": "l10n",
+  "readme": "README.md",
+  "changelog": "CHANGELOG.md",
+  "license": "LICENSE.txt",
+  "permissions": ["terminal.exec", "network", "fs.write"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "c",
+        "extensions": [".c", ".h"],
+        "aliases": ["C", "c"]
+      },
+      {
+        "id": "cpp",
+        "extensions": [".cpp", ".hpp", ".cc", ".cxx", ".hh", ".hxx", ".c++"],
+        "aliases": ["C++", "Cpp", "cpp", "c++"]
+      }
+    ],
+    "snippets": [
+      {
+        "language": "c",
+        "path": "./snippets/c.json"
+      },
+      {
+        "language": "cpp",
+        "path": "./snippets/cpp.json"
+      }
+    ],
+    "activityBar": [
+      {
+        "id": "cpp-panel",
+        "title": "%view.title%",
+        "icon": "code",
+        "position": "top",
+        "priority": 62
+      }
+    ],
+    "commands": [
+      { "id": "cpp.startServer", "title": "%command.startServer%", "category": "C/C++", "icon": "play" },
+      { "id": "cpp.stopServer", "title": "%command.stopServer%", "category": "C/C++", "icon": "debug-stop" },
+      { "id": "cpp.restartServer", "title": "%command.restartServer%", "category": "C/C++", "icon": "refresh" },
+      { "id": "cpp.lspActions", "title": "%command.lspActions%", "category": "C/C++", "icon": "settings-gear" },
+      { "id": "cpp.switchHeaderSource", "title": "%command.switchHeaderSource%", "category": "C/C++", "icon": "arrow-swap" },
+      { "id": "cpp.build", "title": "%command.build%", "category": "C/C++", "icon": "tools" },
+      { "id": "cpp.rebuild", "title": "%command.rebuild%", "category": "C/C++", "icon": "sync" },
+      { "id": "cpp.clean", "title": "%command.clean%", "category": "C/C++", "icon": "trash" },
+      { "id": "cpp.configure", "title": "%command.configure%", "category": "C/C++", "icon": "gear" },
+      { "id": "cpp.run", "title": "%command.run%", "category": "C/C++", "icon": "play" },
+      { "id": "cpp.selectTarget", "title": "%command.selectTarget%", "category": "C/C++", "icon": "target" },
+      { "id": "cpp.selectKit", "title": "%command.selectKit%", "category": "C/C++", "icon": "cpu" },
+      { "id": "cpp.selectBuildType", "title": "%command.selectBuildType%", "category": "C/C++", "icon": "layers" },
+      { "id": "cpp.selectTool", "title": "%command.selectTool%", "category": "C/C++", "icon": "wrench" },
+      { "id": "cpp.generateCompileCommands", "title": "%command.generateCompileCommands%", "category": "C/C++", "icon": "file-code" },
+      { "id": "cpp.openBuilder", "title": "%command.openBuilder%", "category": "C/C++", "icon": "tools" },
+      { "id": "cpp.openLibraries", "title": "%command.openLibraries%", "category": "C/C++", "icon": "package" },
+      { "id": "cpp.checkLibraryUpdates", "title": "%command.checkLibraryUpdates%", "category": "C/C++", "icon": "cloud-download" },
+      { "id": "cpp.openSourcesManager", "title": "%command.openSourcesManager%", "category": "C/C++", "icon": "globe" },
+      { "id": "cpp.detectToolchain", "title": "%command.detectToolchain%", "category": "C/C++", "icon": "search" }
+    ],
+    "keybindings": [
+      {
+        "command": "cpp.switchHeaderSource",
+        "key": "alt+o",
+        "when": "activeTabType == 'code' && editorLangId == 'c' || activeTabType == 'code' && editorLangId == 'cpp'"
+      },
+      {
+        "command": "cpp.build",
+        "key": "ctrl+shift+b",
+        "when": "activeTabType == 'code' && editorLangId == 'c' || activeTabType == 'code' && editorLangId == 'cpp'"
+      },
+      {
+        "command": "cpp.run",
+        "key": "ctrl+f5",
+        "when": "activeTabType == 'code' && editorLangId == 'c' || activeTabType == 'code' && editorLangId == 'cpp'"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "cpp.switchHeaderSource",
+          "label": "%menu.switchHeaderSource%",
+          "icon": "arrow-swap",
+          "when": "editorLangId == 'c' || editorLangId == 'cpp'",
+          "order": 10
+        },
+        {
+          "command": "cpp.build",
+          "label": "%menu.buildProject%",
+          "icon": "tools",
+          "when": "editorLangId == 'c' || editorLangId == 'cpp'",
+          "order": 11
+        },
+        {
+          "command": "cpp.run",
+          "label": "%menu.runTarget%",
+          "icon": "play",
+          "when": "editorLangId == 'c' || editorLangId == 'cpp'",
+          "order": 12
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "cpp.openBuilder",
+          "label": "%menu.builder%",
+          "icon": "tools",
+          "when": "editorLangId == 'c' || editorLangId == 'cpp'",
+          "order": 20
+        },
+        {
+          "command": "cpp.switchHeaderSource",
+          "label": "%menu.switchHeaderSource%",
+          "icon": "arrow-swap",
+          "when": "editorLangId == 'c' || editorLangId == 'cpp'",
+          "order": 21
+        }
+      ]
+    },
+    "configuration": {
+      "lsp.c.enabled": {
+        "type": "boolean",
+        "default": true,
+        "description": "%config.lsp.c.enabled%"
+      },
+      "lsp.cpp.enabled": {
+        "type": "boolean",
+        "default": true,
+        "description": "%config.lsp.cpp.enabled%"
+      },
+      "lsp.cpp.signatureHelp": {
+        "type": "boolean",
+        "default": true,
+        "description": "%config.lsp.cpp.signatureHelp%"
+      },
+      "lsp.cpp.clangdBackgroundIndex": {
+        "type": "boolean",
+        "default": true,
+        "description": "%config.lsp.cpp.clangdBackgroundIndex%"
+      },
+      "lsp.cpp.clangdCompileCommands": {
+        "type": "string",
+        "default": "",
+        "description": "%config.lsp.cpp.clangdCompileCommands%"
+      },
+      "cpp.files.hLanguage": {
+        "type": "string",
+        "enum": ["auto", "c", "cpp"],
+        "default": "auto",
+        "description": "%config.files.hLanguage%"
+      },
+      "cpp.clangd.path": {
+        "type": "string",
+        "default": "clangd",
+        "description": "%config.clangd.path%"
+      },
+      "cpp.clangd.args": {
+        "type": "array",
+        "default": [],
+        "description": "%config.clangd.args%"
+      },
+      "cpp.clangd.backgroundIndex": {
+        "type": "boolean",
+        "default": true,
+        "description": "%config.clangd.backgroundIndex%"
+      },
+      "cpp.clangd.clangTidy": {
+        "type": "boolean",
+        "default": false,
+        "description": "%config.clangd.clangTidy%"
+      },
+      "cpp.clangd.clangTidyChecks": {
+        "type": "string",
+        "default": "",
+        "description": "%config.clangd.clangTidyChecks%"
+      },
+      "cpp.clangd.headerInsertion": {
+        "type": "string",
+        "enum": ["iwyu", "never"],
+        "default": "iwyu",
+        "description": "%config.clangd.headerInsertion%"
+      },
+      "cpp.clangd.completionStyle": {
+        "type": "string",
+        "enum": ["detailed", "bundled"],
+        "default": "detailed",
+        "description": "%config.clangd.completionStyle%"
+      },
+      "cpp.clangd.limitResults": {
+        "type": "number",
+        "default": 500,
+        "description": "%config.clangd.limitResults%"
+      },
+      "cpp.clangd.pchStorage": {
+        "type": "string",
+        "enum": ["memory", "disk"],
+        "default": "memory",
+        "description": "%config.clangd.pchStorage%"
+      },
+      "cpp.clangd.compileCommandsDir": {
+        "type": "string",
+        "default": "",
+        "description": "%config.clangd.compileCommandsDir%"
+      },
+      "cpp.clangd.fallbackFlags": {
+        "type": "array",
+        "default": ["-fPIE", "-I."],
+        "description": "%config.clangd.fallbackFlags%"
+      },
+      "cpp.clangd.queryDriver": {
+        "type": "string",
+        "default": "**/clang*,**/g++*,**/gcc*",
+        "description": "%config.clangd.queryDriver%"
+      },
+      "cpp.clangd.jobs": {
+        "type": "number",
+        "default": 0,
+        "description": "%config.clangd.jobs%"
+      },
+      "cpp.clangd.log": {
+        "type": "string",
+        "enum": ["error", "info", "verbose"],
+        "default": "error",
+        "description": "%config.clangd.log%"
+      },
+      "cpp.format.style": {
+        "type": "string",
+        "default": "file",
+        "description": "%config.format.style%"
+      },
+      "cpp.format.fallbackStyle": {
+        "type": "string",
+        "enum": ["LLVM", "Google", "Chromium", "Mozilla", "WebKit", "Microsoft", "GNU", "none"],
+        "default": "LLVM",
+        "description": "%config.format.fallbackStyle%"
+      },
+      "cpp.format.clangFormatPath": {
+        "type": "string",
+        "default": "clang-format",
+        "description": "%config.format.clangFormatPath%"
+      },
+      "cpp.builder.tool": {
+        "type": "string",
+        "enum": ["auto", "cmake", "make", "ninja", "custom"],
+        "default": "auto",
+        "description": "%config.builder.tool%"
+      },
+      "cpp.builder.buildDirectory": {
+        "type": "string",
+        "default": "${workspaceFolder}/build",
+        "description": "%config.builder.buildDirectory%"
+      },
+      "cpp.builder.buildType": {
+        "type": "string",
+        "enum": ["Debug", "Release", "RelWithDebInfo", "MinSizeRel"],
+        "default": "Debug",
+        "description": "%config.builder.buildType%"
+      },
+      "cpp.builder.generator": {
+        "type": "string",
+        "default": "auto",
+        "description": "%config.builder.generator%"
+      },
+      "cpp.builder.jobs": {
+        "type": "string",
+        "default": "auto",
+        "description": "%config.builder.jobs%"
+      },
+      "cpp.builder.cmakeArgs": {
+        "type": "array",
+        "default": [],
+        "description": "%config.builder.cmakeArgs%"
+      },
+      "cpp.builder.makeArgs": {
+        "type": "array",
+        "default": [],
+        "description": "%config.builder.makeArgs%"
+      },
+      "cpp.builder.env": {
+        "type": "object",
+        "default": {},
+        "description": "%config.builder.env%"
+      },
+      "cpp.builder.sources.include": {
+        "type": "array",
+        "default": ["src/**/*.c", "src/**/*.cpp", "main.c", "main.cpp"],
+        "description": "%config.builder.sources.include%"
+      },
+      "cpp.builder.sources.exclude": {
+        "type": "array",
+        "default": ["build/**", "dist/**", ".git/**"],
+        "description": "%config.builder.sources.exclude%"
+      },
+      "cpp.builder.cxxStandard": {
+        "type": "string",
+        "enum": ["c++11", "c++14", "c++17", "c++20", "c++23"],
+        "default": "c++20",
+        "description": "%config.builder.cxxStandard%"
+      },
+      "cpp.builder.cStandard": {
+        "type": "string",
+        "enum": ["c99", "c11", "c17", "c23"],
+        "default": "c17",
+        "description": "%config.builder.cStandard%"
+      },
+      "cpp.builder.compiler": {
+        "type": "string",
+        "default": "auto",
+        "description": "%config.builder.compiler%"
+      },
+      "cpp.builder.exportCompileCommands": {
+        "type": "boolean",
+        "default": true,
+        "description": "%config.builder.exportCompileCommands%"
+      },
+      "cpp.builder.clearOutputBeforeBuild": {
+        "type": "boolean",
+        "default": true,
+        "description": "%config.builder.clearOutputBeforeBuild%"
+      },
+      "cpp.builder.saveBeforeBuild": {
+        "type": "string",
+        "enum": ["none", "active", "all"],
+        "default": "active",
+        "description": "%config.builder.saveBeforeBuild%"
+      },
+      "cpp.builder.showOutputOnBuild": {
+        "type": "boolean",
+        "default": true,
+        "description": "%config.builder.showOutputOnBuild%"
+      },
+      "cpp.builder.problemMatchers": {
+        "type": "boolean",
+        "default": true,
+        "description": "%config.builder.problemMatchers%"
+      },
+      "cpp.builder.preBuild": {
+        "type": "string",
+        "default": "",
+        "description": "%config.builder.preBuild%"
+      },
+      "cpp.builder.postBuild": {
+        "type": "string",
+        "default": "",
+        "description": "%config.builder.postBuild%"
+      },
+      "cpp.builder.confirmClean": {
+        "type": "boolean",
+        "default": true,
+        "description": "%config.builder.confirmClean%"
+      },
+      "cpp.libraries.storagePath": {
+        "type": "string",
+        "default": "~/.mscode/cpp/libraries",
+        "description": "%config.libraries.storagePath%"
+      },
+      "cpp.libraries.sources": {
+        "type": "array",
+        "default": [],
+        "description": "%config.libraries.sources%"
+      },
+      "cpp.libraries.refresh.mode": {
+        "type": "string",
+        "enum": ["manual", "auto"],
+        "default": "manual",
+        "description": "%config.libraries.refresh.mode%"
+      },
+      "cpp.libraries.refresh.intervalHours": {
+        "type": "number",
+        "default": 24,
+        "description": "%config.libraries.refresh.intervalHours%"
+      },
+      "cpp.libraries.checkUpdates.sources": {
+        "type": "array",
+        "default": ["vcpkg", "conancenter"],
+        "description": "%config.libraries.checkUpdates.sources%"
+      }
+    }
+  }
+}

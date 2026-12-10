@@ -1,0 +1,59 @@
+{
+  "C Main Function": {
+    "prefix": "main",
+    "body": [
+      "#include <stdio.h>",
+      "",
+      "int main(int argc, char *argv[]) {",
+      "\t${0:printf(\"Hello, world!\\\\n\");}",
+      "\treturn 0;",
+      "}"
+    ],
+    "description": "Standard C main() entry point"
+  },
+  "Include System Header": {
+    "prefix": "inc",
+    "body": ["#include <${1:stdio.h}>"],
+    "description": "Include system C header"
+  },
+  "Include Local Header": {
+    "prefix": "incl",
+    "body": ["#include \"${1:header.h}\""],
+    "description": "Include local header file"
+  },
+  "Header Include Guard": {
+    "prefix": "guard",
+    "body": [
+      "#ifndef ${1:HEADER_H}",
+      "#define ${1:HEADER_H}",
+      "",
+      "${0}",
+      "",
+      "#endif /* ${1:HEADER_H} */"
+    ],
+    "description": "Traditional #ifndef include guard"
+  },
+  "Typedef Struct": {
+    "prefix": "struct",
+    "body": [
+      "typedef struct ${1:Name} {",
+      "\t${0:int value;}",
+      "} ${1:Name};"
+    ],
+    "description": "C typedef struct declaration"
+  },
+  "For Loop": {
+    "prefix": "for",
+    "body": [
+      "for (size_t ${1:i} = 0; ${1:i} < ${2:n}; ++${1:i}) {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "C indexed for loop"
+  },
+  "Printf": {
+    "prefix": "pf",
+    "body": ["printf(\"${1:%s}\\n\"${2});"],
+    "description": "Formatted printf call"
+  }
+}

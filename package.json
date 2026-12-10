@@ -1,0 +1,13 @@
+{
+  "name": "cpp_mscode",
+  "version": "2.0.0",
+  "description": "C/C++ IntelliSense, clangd, clang-format, CMake/Make builder, and libraries manager for Mono Studio.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "../../../node_modules/.bun/node_modules/esbuild/bin/esbuild src/entry.ts --bundle --platform=browser --format=cjs --outfile=dist/main.js --external:@mscode/api --external:react --external:react-dom --external:react/jsx-runtime --external:react/jsx-dev-runtime",
+    "typecheck": "../../app/node_modules/.bin/tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts"
+  }
+}

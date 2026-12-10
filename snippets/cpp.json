@@ -1,0 +1,84 @@
+{
+  "C++ Main Function": {
+    "prefix": "main",
+    "body": [
+      "#include <iostream>",
+      "",
+      "int main(int argc, char* argv[]) {",
+      "\t${0:std::cout << \"Hello, world!\\\\n\";}",
+      "\treturn 0;",
+      "}"
+    ],
+    "description": "Standard C++ main() entry point"
+  },
+  "Pragma Once Guard": {
+    "prefix": "once",
+    "body": ["#pragma once", "", "${0}"],
+    "description": "#pragma once header guard"
+  },
+  "C++ Class": {
+    "prefix": "class",
+    "body": [
+      "class ${1:ClassName} {",
+      "public:",
+      "\t${1:ClassName}() = default;",
+      "\t~${1:ClassName}() = default;",
+      "",
+      "private:",
+      "\t${0}",
+      "};"
+    ],
+    "description": "C++ class skeleton"
+  },
+  "C++ Namespace": {
+    "prefix": "ns",
+    "body": [
+      "namespace ${1:app} {",
+      "",
+      "${0}",
+      "",
+      "} // namespace ${1:app}"
+    ],
+    "description": "C++ namespace block"
+  },
+  "Range-Based For Loop": {
+    "prefix": "forr",
+    "body": [
+      "for (const auto& ${1:item} : ${2:container}) {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "C++ range-based for loop"
+  },
+  "std::vector": {
+    "prefix": "vec",
+    "body": ["std::vector<${1:int}> ${2:items};"],
+    "description": "std::vector variable"
+  },
+  "std::unique_ptr": {
+    "prefix": "uptr",
+    "body": ["auto ${1:ptr} = std::make_unique<${2:Type}>(${3});"],
+    "description": "std::make_unique allocation"
+  },
+  "Template Function": {
+    "prefix": "tmpl",
+    "body": [
+      "template <typename ${1:T}>",
+      "${2:void} ${3:func}(${1:T} ${4:value}) {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Generic C++ template function"
+  },
+  "Doxygen Block": {
+    "prefix": "dox",
+    "body": [
+      "/**",
+      " * @brief ${1:Short summary}",
+      " * @param ${2:param} ${3:Description}",
+      " * @return ${0:Description}",
+      " */"
+    ],
+    "description": "Doxygen documentation comment"
+  }
+}
